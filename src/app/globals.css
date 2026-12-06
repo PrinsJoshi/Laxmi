@@ -1,0 +1,249 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark, .dark *));
+
+/*
+ * Laxmi Hair Art Salon — design tokens
+ * Brand colours come straight from the logo: deep forest green + copper.
+ * Both themes avoid pure white / pure black to stay easy on the eyes:
+ *   Day   = warm off-white paper, ink-green text
+ *   Night = green-tinted charcoal, off-white text
+ * Every text/background pair below was checked against WCAG AA (see docs/DESIGN.md).
+ */
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  /* brand extras */
+  --color-copper: var(--copper);
+  --color-copper-text: var(--copper-text);
+  --color-surface-2: var(--surface-2);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-info: var(--info);
+  --color-hairline: var(--hairline);
+  --color-on-image: var(--on-image);
+  --color-on-image-muted: var(--on-image-muted);
+  --color-on-image-copper: var(--on-image-copper);
+
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  --font-sans: var(--font-body), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-display), Georgia, "Times New Roman", serif;
+  --font-serif: var(--font-display), Georgia, "Times New Roman", serif;
+
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+
+  --shadow-soft: 0 1px 2px rgb(20 30 25 / 0.05), 0 8px 24px -12px rgb(20 30 25 / 0.18);
+  --shadow-lift: 0 2px 4px rgb(20 30 25 / 0.06), 0 18px 40px -18px rgb(20 30 25 / 0.28);
+}
+
+:root {
+  color-scheme: light;
+  --radius: 0.75rem;
+
+  --background: #f6f3ec;
+  --foreground: #1e2a25;
+  --card: #fdfbf7;
+  --card-foreground: #1e2a25;
+  --popover: #fdfbf7;
+  --popover-foreground: #1e2a25;
+
+  --primary: #1f4d3b;
+  --primary-foreground: #f6f3ec;
+  --secondary: #e9e4d8;
+  --secondary-foreground: #1e2a25;
+  --muted: #eee9dd;
+  --muted-foreground: #5b665f;
+  --accent: #e9e4d8;
+  --accent-foreground: #1e2a25;
+  --destructive: #b3382c;
+
+  --border: #ddd6c6;
+  --input: #9a927d;
+  --ring: #2f7a5a;
+  --hairline: #e6e0d1;
+
+  --copper: #b5703f; /* decorative: lines, icons on large shapes */
+  --copper-text: #8a5126; /* copper that is safe for body-size text */
+  --surface-2: #f0ebdf;
+  --success: #2b6b45;
+  --warning: #8a5a00;
+  --info: #25566f;
+
+  --sidebar: #fdfbf7;
+  --sidebar-foreground: #1e2a25;
+  --sidebar-primary: #1f4d3b;
+  --sidebar-primary-foreground: #f6f3ec;
+  --sidebar-accent: #e9e4d8;
+  --sidebar-accent-foreground: #1e2a25;
+  --sidebar-border: #ddd6c6;
+  --sidebar-ring: #2f7a5a;
+
+  /* text that sits on top of photography is always light */
+  --on-image: #f4f0e6;
+  --on-image-muted: #cfd8d2;
+  --on-image-copper: #e7b184;
+}
+
+.dark {
+  color-scheme: dark;
+
+  --background: #0f1512;
+  --foreground: #e9e5db;
+  --card: #151d19;
+  --card-foreground: #e9e5db;
+  --popover: #18211d;
+  --popover-foreground: #e9e5db;
+
+  --primary: #2b7556;
+  --primary-foreground: #f4f1e8;
+  --secondary: #1e2823;
+  --secondary-foreground: #e9e5db;
+  --muted: #1b2420;
+  --muted-foreground: #9faaa3;
+  --accent: #222e28;
+  --accent-foreground: #e9e5db;
+  --destructive: #ee8279;
+
+  --border: #2a352f;
+  --input: #5a6a61;
+  --ring: #4fa37f;
+  --hairline: #232d28;
+
+  --copper: #d49a6a;
+  --copper-text: #dda676;
+  --surface-2: #1a231f;
+  --success: #6fcb92;
+  --warning: #e3b04b;
+  --info: #7cc0e0;
+
+  --sidebar: #121915;
+  --sidebar-foreground: #e9e5db;
+  --sidebar-primary: #4fa37f;
+  --sidebar-primary-foreground: #07110c;
+  --sidebar-accent: #222e28;
+  --sidebar-accent-foreground: #e9e5db;
+  --sidebar-border: #2a352f;
+  --sidebar-ring: #4fa37f;
+
+  --shadow-soft: 0 1px 2px rgb(0 0 0 / 0.25), 0 10px 28px -14px rgb(0 0 0 / 0.6);
+  --shadow-lift: 0 2px 4px rgb(0 0 0 / 0.3), 0 20px 44px -18px rgb(0 0 0 / 0.7);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    @apply font-sans;
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+    line-height: 1.6;
+    text-rendering: optimizeLegibility;
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-heading);
+    font-weight: 400;
+    letter-spacing: -0.01em;
+    line-height: 1.15;
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  ::selection {
+    background: color-mix(in oklab, var(--copper) 35%, transparent);
+  }
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  .container-x {
+    @apply mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8;
+  }
+  .section-y {
+    @apply py-14 sm:py-20;
+  }
+  .eyebrow {
+    @apply text-copper-text text-xs font-semibold tracking-[0.22em] uppercase;
+  }
+  .display {
+    font-family: var(--font-heading);
+    letter-spacing: -0.015em;
+  }
+  .card-surface {
+    @apply bg-card text-card-foreground border-hairline rounded-2xl border shadow-soft;
+  }
+  .hairline-top {
+    box-shadow: inset 0 1px 0 var(--hairline);
+  }
+  .pb-safe {
+    padding-bottom: max(env(safe-area-inset-bottom), 0px);
+  }
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* art-directed hero photos switch their focal point together with the image */
+@media (min-width: 768px) {
+  img[data-art] {
+    object-position: var(--pos-d) !important;
+  }
+}
