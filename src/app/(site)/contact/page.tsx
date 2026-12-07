@@ -50,7 +50,7 @@ export default async function ContactPage() {
       body: "Pick services, date & time",
       note: "No login needed - pay at the salon",
       action: (
-        <Button asChild size="lg" variant="copper" className="w-full">
+        <Button asChild size="lg" variant="glow" className="w-full">
           <Link href="/book">
             <CalendarCheckIcon aria-hidden /> Book appointment
           </Link>
@@ -68,7 +68,7 @@ export default async function ContactPage() {
           <div className="mx-auto grid max-w-5xl gap-4 md:grid-cols-3">
             {cards.map((c) => (
               <div key={c.title} className="card-surface flex flex-col p-6">
-                <span className="bg-primary/10 text-primary dark:text-copper-text flex size-11 items-center justify-center rounded-xl">
+                <span className="bg-primary/10 text-primary dark:text-tint-text flex size-11 items-center justify-center rounded-xl">
                   <c.icon className="size-5" aria-hidden />
                 </span>
                 <h2 className="mt-4 font-sans text-lg font-semibold">{c.title}</h2>
@@ -80,10 +80,10 @@ export default async function ContactPage() {
           </div>
           <p className="text-muted-foreground mx-auto mt-8 flex max-w-5xl flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm">
             <span className="flex items-center gap-2">
-              <MapPinIcon className="text-copper size-4" aria-hidden /> {SALON.address}
+              <MapPinIcon className="text-tint size-4" aria-hidden /> {SALON.address}
             </span>
             <span className="flex items-center gap-2">
-              <ClockIcon className="text-copper size-4" aria-hidden /> Closed every Tuesday
+              <ClockIcon className="text-tint size-4" aria-hidden /> Closed every Tuesday
             </span>
           </p>
         </div>

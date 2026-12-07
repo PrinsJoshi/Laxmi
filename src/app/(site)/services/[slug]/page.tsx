@@ -66,7 +66,8 @@ async function ServiceContent({ params }: { params: PageProps<"/services/[slug]"
           { name: service.name, path: `/services/${service.id}` },
         ]}
       />
-      <section className="relative isolate overflow-hidden bg-[#0a0f0c]">
+      <section>
+      <div className="relative isolate overflow-hidden bg-[#07110d]">
         <div className="absolute inset-0 -z-10">
           <ArtImage
             hero
@@ -76,23 +77,25 @@ async function ServiceContent({ params }: { params: PageProps<"/services/[slug]"
             mobilePosition="50% 30%"
             desktopPosition="78% 30%"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#0a0f0c] via-[#0a0f0c]/70 via-40% to-transparent md:bg-gradient-to-r md:from-[#0a0f0c]/95 md:via-[#0a0f0c]/55 md:to-transparent" aria-hidden />
+          <div className="absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-[#07110d]/80 to-transparent" aria-hidden />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#07110d] via-[#07110d]/70 via-40% to-transparent md:bg-gradient-to-r md:from-[#07110d]/95 md:via-[#07110d]/55 md:to-transparent" aria-hidden />
         </div>
-        <div className="container-x flex min-h-[26rem] flex-col justify-end pt-20 pb-8 md:min-h-[26rem] md:justify-center md:py-20">
-          <Link href="/services" className="text-on-image-muted hover:text-on-image absolute top-5 left-4 inline-flex items-center gap-1.5 text-sm sm:left-6 lg:left-auto">
+        <div className="container-x flex min-h-[max(70svh,30rem)] flex-col justify-end pt-32 pb-10 md:justify-center md:py-28">
+          <Link href="/services" className="text-on-image-muted hover:text-on-image absolute top-[4.75rem] left-4 inline-flex items-center gap-1.5 text-sm sm:left-6 lg:left-auto">
             <ArrowLeftIcon className="size-4" aria-hidden /> All services
           </Link>
           <div className="max-w-xl">
-            <p className="text-on-image-copper text-xs font-semibold tracking-[0.24em] uppercase">{CATEGORY_LABEL[service.category]}</p>
+            <p className="text-on-image-tint text-xs font-semibold tracking-[0.24em] uppercase">{CATEGORY_LABEL[service.category]}</p>
             <h1 className="display text-on-image mt-3 text-4xl sm:text-5xl lg:text-6xl">{service.name}</h1>
             <p className="text-on-image-muted mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 text-base">
-              <span className="text-on-image-copper text-xl font-bold">{priceLabel(service)}</span>
+              <span className="text-on-image-tint text-xl font-semibold">{priceLabel(service)}</span>
               <span className="inline-flex items-center gap-1.5">
                 <ClockIcon className="size-4" aria-hidden /> {formatDuration(service.durationMin)}
               </span>
             </p>
           </div>
         </div>
+      </div>
       </section>
 
       <section className="section-y">
@@ -107,7 +110,7 @@ async function ServiceContent({ params }: { params: PageProps<"/services/[slug]"
                 <ul className="mt-4 grid gap-3 sm:grid-cols-2">
                   {service.includes.map((i) => (
                     <li key={i} className="flex items-start gap-3">
-                      <span className="bg-primary/10 text-primary dark:text-copper-text mt-0.5 flex size-6 shrink-0 items-center justify-center rounded-full">
+                      <span className="bg-primary/10 text-primary dark:text-tint-text mt-0.5 flex size-6 shrink-0 items-center justify-center rounded-full">
                         <CheckIcon className="size-3.5" aria-hidden />
                       </span>
                       <span>{i}</span>
@@ -119,14 +122,14 @@ async function ServiceContent({ params }: { params: PageProps<"/services/[slug]"
 
             <div className="card-surface mt-10 grid gap-4 p-5 sm:grid-cols-2">
               <p className="flex items-start gap-3 text-sm">
-                <ClockIcon className="text-copper mt-0.5 size-5 shrink-0" aria-hidden />
+                <ClockIcon className="text-tint mt-0.5 size-5 shrink-0" aria-hidden />
                 <span>
                   <span className="block font-semibold">Takes about {formatDuration(service.durationMin)}</span>
                   <span className="text-muted-foreground">Combine with other services and we add the time up for you.</span>
                 </span>
               </p>
               <p className="flex items-start gap-3 text-sm">
-                <BadgeIndianRupeeIcon className="text-copper mt-0.5 size-5 shrink-0" aria-hidden />
+                <BadgeIndianRupeeIcon className="text-tint mt-0.5 size-5 shrink-0" aria-hidden />
                 <span>
                   <span className="block font-semibold">Pay at the salon</span>
                   <span className="text-muted-foreground">Cash or UPI after your service. Nothing to pay online.</span>

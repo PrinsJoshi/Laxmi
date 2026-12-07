@@ -1,12 +1,12 @@
 import type { Metadata, Viewport } from "next";
-import { DM_Sans, DM_Serif_Display } from "next/font/google";
+import { Outfit } from "next/font/google";
 import "./globals.css";
 import { SALON } from "@/config/salon";
 import { themeInitScript } from "@/components/theme";
 import { Toaster } from "@/components/ui/sonner";
 
-const body = DM_Sans({ subsets: ["latin"], variable: "--font-body", display: "swap" });
-const display = DM_Serif_Display({ subsets: ["latin"], weight: "400", variable: "--font-display", display: "swap" });
+// One light, geometric family for everything (variable font: any weight from 100 to 900 is available).
+const outfit = Outfit({ subsets: ["latin"], variable: "--font-outfit", display: "swap" });
 
 export const metadata: Metadata = {
   metadataBase: new URL(SALON.siteUrl),
@@ -49,14 +49,14 @@ export const viewport: Viewport = {
   initialScale: 1,
   colorScheme: "light dark",
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f6f3ec" },
-    { media: "(prefers-color-scheme: dark)", color: "#0f1512" },
+    { media: "(prefers-color-scheme: light)", color: "#c6d8ce" },
+    { media: "(prefers-color-scheme: dark)", color: "#07110d" },
   ],
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en-IN" className={`${body.variable} ${display.variable} h-full`} suppressHydrationWarning>
+    <html lang="en-IN" className={`${outfit.variable} h-full`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
       </head>

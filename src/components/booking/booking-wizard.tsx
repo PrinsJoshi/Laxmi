@@ -245,7 +245,7 @@ export function BookingWizard({ settings }: { settings: PublicSettings }) {
                     className={cn(
                       "flex size-8 shrink-0 items-center justify-center rounded-full border text-sm font-semibold transition-colors",
                       done && "bg-primary text-primary-foreground border-primary",
-                      current && "border-primary text-primary dark:text-copper-text dark:border-copper bg-card ring-4 ring-primary/15",
+                      current && "border-primary text-primary dark:text-tint-text dark:border-tint bg-card ring-4 ring-primary/15",
                       !done && !current && "border-border text-muted-foreground bg-card"
                     )}
                   >
@@ -300,7 +300,7 @@ export function BookingWizard({ settings }: { settings: PublicSettings }) {
                             key={s.id}
                             className={cn(
                               "has-[:focus-visible]:ring-ring/60 relative flex cursor-pointer items-start gap-3 rounded-2xl border p-4 transition-all has-[:focus-visible]:ring-2",
-                              checked ? "border-primary bg-primary/[0.07] shadow-soft dark:border-copper dark:bg-copper/10" : "border-border bg-card hover:border-primary/40"
+                              checked ? "border-primary bg-primary/[0.07] shadow-soft dark:border-tint dark:bg-tint/10" : "border-border bg-card hover:border-primary/40"
                             )}
                           >
                             <input type="checkbox" className="peer sr-only" checked={checked} onChange={() => toggleService(s.id)} />
@@ -308,7 +308,7 @@ export function BookingWizard({ settings }: { settings: PublicSettings }) {
                               aria-hidden
                               className={cn(
                                 "mt-0.5 flex size-6 shrink-0 items-center justify-center rounded-md border transition-colors",
-                                checked ? "bg-primary border-primary text-primary-foreground dark:bg-copper dark:border-copper dark:text-[#1a110a]" : "border-input bg-card"
+                                checked ? "bg-primary border-primary text-primary-foreground dark:bg-tint dark:border-tint dark:text-[#1a110a]" : "border-input bg-card"
                               )}
                             >
                               {checked && <CheckIcon className="size-4" />}
@@ -317,7 +317,7 @@ export function BookingWizard({ settings }: { settings: PublicSettings }) {
                               <span className="block font-medium">{s.name}</span>
                               <span className="text-muted-foreground mt-0.5 block text-sm">{formatDuration(s.durationMin)}</span>
                             </span>
-                            <span className="text-copper-text shrink-0 text-right font-semibold">{priceLabel(s)}</span>
+                            <span className="text-tint-text shrink-0 text-right font-semibold">{priceLabel(s)}</span>
                           </label>
                         );
                       })}
@@ -538,7 +538,7 @@ export function BookingWizard({ settings }: { settings: PublicSettings }) {
       </div>
 
       {/* mobile sticky bar */}
-      <div className="bg-background/95 border-hairline pb-safe fixed inset-x-0 bottom-0 z-30 border-t backdrop-blur-md lg:hidden">
+      <div className="glass-strong pb-safe fixed inset-x-0 bottom-0 z-30 rounded-t-3xl border-x-0 border-b-0 lg:hidden">
         <div className="container-x py-3">
           <div className="mb-2.5 flex items-center justify-between text-sm">
             <p>

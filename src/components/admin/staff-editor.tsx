@@ -39,7 +39,7 @@ export function StaffEditor({ initial }: { initial: Barber[] }) {
                 {WEEK_ORDER.map((d) => {
                   const off = b.offDays.includes(d);
                   return (
-                    <label key={d} className={`flex h-10 cursor-pointer items-center gap-2 rounded-full border px-3.5 text-sm ${off ? "border-copper bg-copper/10" : "bg-card"}`}>
+                    <label key={d} className={`flex h-10 cursor-pointer items-center gap-2 rounded-full border px-3.5 text-sm ${off ? "border-tint bg-tint/10" : "bg-card"}`}>
                       <Checkbox checked={off} onCheckedChange={(c) => patch(b.id, { offDays: c === true ? [...b.offDays, d] : b.offDays.filter((x) => x !== d) })} />
                       {WEEKDAYS_SHORT[d]}
                     </label>

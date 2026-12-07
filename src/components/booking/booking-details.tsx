@@ -61,14 +61,14 @@ export function BookingDetails({ booking, showStatus = true }: { booking: Public
 
         <dl className="grid gap-4 text-sm sm:grid-cols-2">
           <div className="flex gap-3">
-            <CalendarDaysIcon className="text-copper mt-0.5 size-5 shrink-0" aria-hidden />
+            <CalendarDaysIcon className="text-tint mt-0.5 size-5 shrink-0" aria-hidden />
             <div>
               <dt className="text-muted-foreground text-xs">Date</dt>
               <dd className="font-medium">{formatDateLong(booking.date)}</dd>
             </div>
           </div>
           <div className="flex gap-3">
-            <ClockIcon className="text-copper mt-0.5 size-5 shrink-0" aria-hidden />
+            <ClockIcon className="text-tint mt-0.5 size-5 shrink-0" aria-hidden />
             <div>
               <dt className="text-muted-foreground text-xs">Time</dt>
               <dd className="font-medium">
@@ -78,7 +78,7 @@ export function BookingDetails({ booking, showStatus = true }: { booking: Public
             </div>
           </div>
           <div className="flex gap-3">
-            <UserRoundIcon className="text-copper mt-0.5 size-5 shrink-0" aria-hidden />
+            <UserRoundIcon className="text-tint mt-0.5 size-5 shrink-0" aria-hidden />
             <div>
               <dt className="text-muted-foreground text-xs">Booked for</dt>
               <dd className="font-medium">
@@ -87,7 +87,7 @@ export function BookingDetails({ booking, showStatus = true }: { booking: Public
             </div>
           </div>
           <div className="flex gap-3">
-            <ScissorsIcon className="text-copper mt-0.5 size-5 shrink-0" aria-hidden />
+            <ScissorsIcon className="text-tint mt-0.5 size-5 shrink-0" aria-hidden />
             <div>
               <dt className="text-muted-foreground text-xs">Barber</dt>
               <dd className="font-medium">{booking.barberName}</dd>
@@ -99,7 +99,7 @@ export function BookingDetails({ booking, showStatus = true }: { booking: Public
           <ul className="space-y-1.5 text-sm">
             {booking.services.map((s) => (
               <li key={s} className="flex items-center gap-2">
-                <span className="bg-copper size-1.5 rounded-full" aria-hidden /> {s}
+                <span className="bg-tint size-1.5 rounded-full" aria-hidden /> {s}
               </li>
             ))}
           </ul>

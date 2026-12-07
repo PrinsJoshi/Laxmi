@@ -15,7 +15,7 @@ export default function PanelLayout({ children }: { children: React.ReactNode })
 function ShellSkeleton() {
   return (
     <div className="flex min-h-svh">
-      <div className="bg-sidebar border-sidebar-border hidden w-64 border-r lg:block" />
+      <div className="glass-strong hidden w-64 rounded-none border-y-0 border-l-0 lg:block" />
       <div className="flex-1 space-y-4 p-6">
         <Skeleton className="h-10 w-64" />
         <Skeleton className="h-40 w-full" />

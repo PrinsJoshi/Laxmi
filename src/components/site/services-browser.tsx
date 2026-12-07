@@ -45,7 +45,7 @@ export function ServicesBrowser({ services }: { services: Service[] }) {
         {shown.map((s) => (
           <li key={s.id}>
             <article className="card-surface flex h-full flex-col overflow-hidden sm:flex-row">
-              <Link href={`/services/${s.id}`} className="relative block aspect-[16/9] shrink-0 bg-[#0f1512] sm:aspect-auto sm:w-40" tabIndex={-1} aria-hidden>
+              <Link href={`/services/${s.id}`} className="relative block aspect-[16/9] shrink-0 bg-[#0b1511] sm:aspect-auto sm:w-40" tabIndex={-1} aria-hidden>
                 <Image src={serviceImage(s, "mobile")} alt="" fill sizes="(min-width: 640px) 160px, 100vw" className="object-cover object-[50%_32%]" />
               </Link>
               <div className="flex flex-1 flex-col p-5">
@@ -55,7 +55,7 @@ export function ServicesBrowser({ services }: { services: Service[] }) {
                       {s.name}
                     </Link>
                   </h3>
-                  <p className="text-copper-text shrink-0 text-right text-base font-bold">{priceLabel(s)}</p>
+                  <p className="text-tint-text shrink-0 text-right text-base font-bold">{priceLabel(s)}</p>
                 </div>
                 <p className="text-muted-foreground mt-2 flex-1 text-sm">{s.description}</p>
                 <p className="text-muted-foreground mt-3 inline-flex items-center gap-1.5 text-sm">

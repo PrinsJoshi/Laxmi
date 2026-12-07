@@ -16,10 +16,10 @@ export const metadata: Metadata = { title: "Dashboard" };
 
 function Stat({ label, value, hint, icon: Icon, href, tone }: { label: string; value: string; hint?: string; icon: typeof ClockIcon; href?: string; tone?: "warn" }) {
   const body = (
-    <div className={`card-surface h-full p-5 transition-colors ${href ? "hover:border-primary/40" : ""} ${tone === "warn" ? "border-copper/50" : ""}`}>
+    <div className={`card-surface h-full p-5 transition-colors ${href ? "hover:border-primary/40" : ""} ${tone === "warn" ? "border-tint/50" : ""}`}>
       <div className="flex items-center justify-between">
         <p className="text-muted-foreground text-sm">{label}</p>
-        <Icon className="text-copper size-5" aria-hidden />
+        <Icon className="text-tint size-5" aria-hidden />
       </div>
       <p className="display mt-2 text-4xl leading-none">{value}</p>
       {hint && <p className="text-muted-foreground mt-2 text-xs">{hint}</p>}

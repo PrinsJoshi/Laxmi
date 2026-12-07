@@ -89,7 +89,7 @@ export default function PrivacyPage() {
         </p>
 
         <p className="mt-10">
-          <Link href="/book" className="text-primary dark:text-copper-text font-medium underline underline-offset-4">
+          <Link href="/book" className="text-primary dark:text-tint-text font-medium underline underline-offset-4">
             Book an appointment
           </Link>
         </p>

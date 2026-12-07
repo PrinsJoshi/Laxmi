@@ -53,7 +53,7 @@ function NavList({ pending, onNavigate }: { pending: number; onNavigate?: () => 
             <it.icon className="size-[1.15rem]" aria-hidden />
             <span className="flex-1">{it.label}</span>
             {"badge" in it && it.badge && pending > 0 && (
-              <span className={cn("min-w-6 rounded-full px-2 py-0.5 text-center text-xs font-semibold", active ? "bg-primary-foreground/20" : "bg-copper/20 text-copper-text")}>{pending}</span>
+              <span className={cn("min-w-6 rounded-full px-2 py-0.5 text-center text-xs font-semibold", active ? "bg-primary-foreground/20" : "bg-tint/20 text-tint-text")}>{pending}</span>
             )}
           </Link>
         );
@@ -90,7 +90,7 @@ function SidebarFooter() {
 
 export function AdminSidebar({ pending, user }: { pending: number; user: string }) {
   return (
-    <aside className="bg-sidebar border-sidebar-border sticky top-0 hidden h-svh w-64 shrink-0 flex-col border-r p-4 lg:flex">
+    <aside className="glass-strong sticky top-0 hidden h-svh w-64 shrink-0 flex-col rounded-none border-y-0 border-l-0 p-4 lg:flex">
       <div className="mb-6 flex items-center gap-3 px-2 pt-1">
         <LogoMark size={40} />
         <div className="min-w-0">
@@ -108,14 +108,14 @@ export function AdminSidebar({ pending, user }: { pending: number; user: string 
 export function AdminTopbar({ pending, user }: { pending: number; user: string }) {
   const [open, setOpen] = useState(false);
   return (
-    <header className="bg-background/90 border-hairline sticky top-0 z-30 flex h-14 items-center gap-2 border-b px-3 backdrop-blur-md lg:hidden">
+    <header className="glass-strong sticky top-0 z-30 flex h-14 items-center gap-2 rounded-none border-x-0 border-t-0 px-3 lg:hidden">
       <Sheet open={open} onOpenChange={setOpen}>
         <SheetTrigger asChild>
           <Button variant="ghost" size="icon" aria-label="Open menu">
             <MenuIcon className="size-5" aria-hidden />
           </Button>
         </SheetTrigger>
-        <SheetContent side="left" className="bg-sidebar flex w-72 flex-col p-4">
+        <SheetContent side="left" className="flex w-72 flex-col p-4">
           <SheetHeader className="p-0">
             <SheetTitle className="display text-xl">{SALON.shortName} admin</SheetTitle>
             <SheetDescription>{user}</SheetDescription>
@@ -129,7 +129,7 @@ export function AdminTopbar({ pending, user }: { pending: number; user: string }
       <LogoMark size={32} />
       <span className="display text-lg">{SALON.shortName} admin</span>
       {pending > 0 && (
-        <Link href="/admin/bookings?status=Pending" className="bg-copper/20 text-copper-text ml-auto rounded-full px-3 py-1 text-xs font-semibold">
+        <Link href="/admin/bookings?status=Pending" className="bg-tint/20 text-tint-text ml-auto rounded-full px-3 py-1 text-xs font-semibold">
           {pending} pending
         </Link>
       )}

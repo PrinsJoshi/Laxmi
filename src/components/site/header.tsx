@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
+import { useState, useSyncExternalStore } from "react";
 import { CalendarCheckIcon, MenuIcon, PhoneIcon } from "lucide-react";
 import { NAV_LINKS, SALON, whatsappLink } from "@/config/salon";
 import { WhatsAppIcon } from "@/components/icons";
@@ -12,17 +12,36 @@ import { Button } from "@/components/ui/button";
 import { Sheet, SheetClose, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { cn } from "@/lib/utils";
 
+function subscribeScroll(cb: () => void) {
+  window.addEventListener("scroll", cb, { passive: true });
+  return () => window.removeEventListener("scroll", cb);
+}
+const scrolledSnapshot = () => window.scrollY > 16;
+
+/**
+ * Pages that open with a full-width photo hero (home, service details): the header floats on top of that photo,
+ * transparent, and turns into a frosted-glass bar as soon as you scroll. Every other page gets the glass bar from the start.
+ */
+const hasHeroPhoto = (pathname: string) => pathname === "/" || /^\/services\/[^/]+$/.test(pathname);
+
 export function SiteHeader() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
+  const scrolled = useSyncExternalStore(subscribeScroll, scrolledSnapshot, () => false);
+  const hero = hasHeroPhoto(pathname);
+  const overPhoto = hero && !scrolled;
   const links = NAV_LINKS.filter((l) => l.href !== "/book");
   const isActive = (href: string) => (href === "/" ? pathname === "/" : pathname.startsWith(href));
 
   return (
-    <header className="bg-background/85 border-hairline sticky top-0 z-40 border-b backdrop-blur-md supports-[backdrop-filter]:bg-background/75">
+    <header className={cn(
+        "z-40 transition-[top,background-color,border-color,box-shadow] duration-300",
+        hero ? "fixed inset-x-0" : "sticky top-0",
+        overPhoto ? "on-photo top-0 border border-transparent bg-transparent" : "glass-strong top-0 rounded-none border-x-0 border-t-0 shadow-[var(--glass-edge)]"
+      )}>
       <div className="container-x flex h-16 items-center justify-between gap-3 lg:h-[4.5rem]">
         <Link href="/" className="flex items-center gap-2.5" aria-label={`${SALON.name} - home`}>
-          <LogoMark size={44} />
+          <LogoMark size={44} tone={overPhoto ? "dark" : "auto"} />
           <Wordmark />
         </Link>
 
@@ -33,7 +52,7 @@ export function SiteHeader() {
               href={l.href}
               aria-current={isActive(l.href) ? "page" : undefined}
               className={cn(
-                "hover:text-foreground rounded-lg px-3.5 py-2 text-sm font-medium transition-colors",
+                "hover:text-foreground hover:bg-accent/60 rounded-full px-4 py-2 text-sm font-medium transition-colors",
                 isActive(l.href) ? "text-foreground bg-secondary" : "text-muted-foreground"
               )}
             >
@@ -70,7 +89,7 @@ export function SiteHeader() {
                     <Link
                       href={l.href}
                       className={cn(
-                        "rounded-xl px-4 py-3.5 text-base font-medium transition-colors",
+                        "rounded-2xl px-4 py-3.5 text-base font-medium transition-colors",
                         isActive(l.href) ? "bg-secondary text-foreground" : "text-foreground/80 hover:bg-secondary/70"
                       )}
                     >

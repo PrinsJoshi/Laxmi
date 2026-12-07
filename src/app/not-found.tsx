@@ -13,7 +13,7 @@ export default function NotFound() {
       </Suspense>
       <main id="main" className="flex-1">
         <div className="container-x section-y text-center">
-          <p className="display text-copper text-7xl sm:text-8xl">404</p>
+          <p className="display text-tint text-7xl sm:text-8xl">404</p>
           <h1 className="display mt-4 text-3xl sm:text-4xl">This page isn&apos;t here</h1>
           <p className="text-muted-foreground mx-auto mt-3 max-w-md">The link may be old or mistyped. Let&apos;s get you back to something fresh.</p>
           <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">

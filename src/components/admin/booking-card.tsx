@@ -54,7 +54,7 @@ export function BookingCard({ booking: b, config, today }: { booking: AdminBooki
     <article className={cn("card-surface p-4 sm:p-5", pending && "opacity-70")} aria-busy={pending}>
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="flex gap-4">
-          <div className={cn("flex w-20 shrink-0 flex-col items-center justify-center rounded-xl border px-2 py-2.5 text-center", isToday ? "border-copper/50 bg-copper/10" : "bg-muted/50 border-hairline")}>
+          <div className={cn("flex w-20 shrink-0 flex-col items-center justify-center rounded-xl border px-2 py-2.5 text-center", isToday ? "border-tint/50 bg-tint/10" : "bg-muted/50 border-hairline")}>
             <span className="text-muted-foreground text-[0.65rem] font-semibold tracking-wider uppercase">{isToday ? "Today" : formatDateShort(b.date)}</span>
             <span className="display text-xl leading-tight">{formatTime12(b.time).replace(" ", " ")}</span>
             <span className="text-muted-foreground text-[0.65rem]">to {formatTime12(b.endTime)}</span>

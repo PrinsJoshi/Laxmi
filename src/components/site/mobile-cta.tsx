@@ -14,8 +14,8 @@ export function MobileCta() {
   const pathname = usePathname();
   if (HIDDEN_ON.some((p) => pathname === p || pathname.startsWith(`${p}/`))) return null;
   return (
-    <div className="bg-background/95 border-hairline pb-safe fixed inset-x-0 bottom-0 z-30 border-t backdrop-blur-md lg:hidden">
-      <div className="container-x flex items-center gap-2 py-2.5">
+    <div className="fixed inset-x-3 z-30 lg:hidden" style={{ bottom: "max(0.75rem, env(safe-area-inset-bottom))" }}>
+      <div className="glass-strong mx-auto flex max-w-md items-center gap-2 rounded-full p-1.5">
         <Button asChild variant="outline" size="icon-lg" className="shrink-0" aria-label="Call the salon">
           <a href={`tel:${SALON.phoneE164}`}>
             <PhoneIcon className="size-5" aria-hidden />
@@ -44,7 +44,7 @@ export function WhatsAppFab() {
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Chat with us on WhatsApp"
-      className="shadow-lift fixed right-6 bottom-6 z-30 hidden size-14 items-center justify-center rounded-full bg-[#1f7a4d] text-white transition-transform hover:scale-105 lg:flex"
+      className="shadow-lift fixed right-6 bottom-6 z-30 hidden size-14 items-center justify-center rounded-full bg-[#1f7a4d] text-white shadow-[inset_0_1px_0_rgb(255_255_255/0.25)] transition-transform hover:scale-105 lg:flex"
     >
       <WhatsAppIcon className="size-7" />
     </a>

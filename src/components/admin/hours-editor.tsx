@@ -72,7 +72,7 @@ export function HoursEditor({ hours, holidays, rules, today }: { hours: DayHours
                 <span className="flex items-center gap-2 text-sm">
                   <Switch checked={!h.closed && !locked} disabled={locked} onCheckedChange={(open) => setDay(i, { closed: !open })} aria-label={`${WEEKDAYS_LONG[i]} open`} />
                   {locked ? (
-                    <span className="text-copper-text flex items-center gap-1.5 font-medium">
+                    <span className="text-tint-text flex items-center gap-1.5 font-medium">
                       <LockIcon className="size-3.5" aria-hidden /> Always closed
                     </span>
                   ) : h.closed ? (

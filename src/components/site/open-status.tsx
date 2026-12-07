@@ -20,14 +20,14 @@ export function OpenStatusPill({ hours, holidays, className, tone = "surface" }:
     <span
       className={cn(
         "inline-flex min-h-8 items-center gap-2 rounded-full border px-3.5 py-1 text-[0.8rem] font-medium",
-        tone === "image" ? "border-white/20 bg-black/35 text-on-image backdrop-blur-sm" : "border-hairline bg-card text-foreground",
+        tone === "image" ? "glass-dark text-on-image" : "border-[var(--glass-border)] bg-card text-foreground shadow-[inset_0_1px_0_var(--glass-border)] backdrop-blur-md",
         className
       )}
       role="status"
     >
       <span
         aria-hidden
-        className={cn("size-2 rounded-full", !status ? "bg-muted-foreground/50" : status.open ? "bg-success animate-pulse" : "bg-copper")}
+        className={cn("size-2 rounded-full", !status ? "bg-muted-foreground/50" : status.open ? "bg-success animate-pulse" : "bg-tint")}
         style={tone === "image" && status?.open ? { background: "#6fcb92" } : undefined}
       />
       {status ? (

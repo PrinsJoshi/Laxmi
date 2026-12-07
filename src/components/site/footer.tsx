@@ -17,7 +17,7 @@ export async function SiteFooter() {
   const settings = await getSettings();
   const rows = summarizeHours(settings.hours);
   return (
-    <footer className="bg-surface-2 border-hairline mt-auto border-t pb-24 lg:pb-0">
+    <footer className="glass mt-auto rounded-t-[2rem] border-x-0 border-b-0 pb-24 lg:pb-0">
       <div className="container-x grid gap-10 py-12 sm:grid-cols-2 lg:grid-cols-[1.2fr_1fr_1fr_1fr] lg:py-16">
         <div className="space-y-4">
           <LogoFull width={150} />
@@ -28,17 +28,17 @@ export async function SiteFooter() {
           <h2 className="eyebrow mb-4 font-sans">Visit us</h2>
           <ul className="text-foreground/85 space-y-3 text-sm">
             <li className="flex gap-2.5">
-              <MapPinIcon className="text-copper mt-0.5 size-4 shrink-0" aria-hidden />
+              <MapPinIcon className="text-tint mt-0.5 size-4 shrink-0" aria-hidden />
               <span>{SALON.address}</span>
             </li>
             <li>
               <a href={`tel:${SALON.phoneE164}`} className="hover:text-primary flex items-center gap-2.5">
-                <PhoneIcon className="text-copper size-4" aria-hidden /> {SALON.phoneDisplay}
+                <PhoneIcon className="text-tint size-4" aria-hidden /> {SALON.phoneDisplay}
               </a>
             </li>
             <li>
               <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className="hover:text-primary flex items-center gap-2.5">
-                <WhatsAppIcon className="text-copper size-4" /> Chat on WhatsApp
+                <WhatsAppIcon className="text-tint size-4" /> Chat on WhatsApp
               </a>
             </li>
           </ul>
@@ -50,7 +50,7 @@ export async function SiteFooter() {
             {rows.map((r) => (
               <li key={r.label} className="flex justify-between gap-4">
                 <span className="text-muted-foreground">{r.label}</span>
-                <span className={r.closed ? "text-copper-text font-medium" : "text-foreground/90"}>{r.value}</span>
+                <span className={r.closed ? "text-tint-text font-medium" : "text-foreground/90"}>{r.value}</span>
               </li>
             ))}
           </ul>

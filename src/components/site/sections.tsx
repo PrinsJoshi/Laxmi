@@ -1,6 +1,7 @@
+import type { CSSProperties } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRightIcon, BadgeIndianRupeeIcon, ChevronDownIcon, CalendarCheckIcon, ClockIcon, MapPinIcon, PhoneIcon, ScissorsIcon, SparklesIcon, StarIcon } from "lucide-react";
+import { ArrowRightIcon, ArrowUpRightIcon, BadgeIndianRupeeIcon, ChevronDownIcon, CalendarCheckIcon, ClockIcon, MapPinIcon, PhoneIcon, ScissorsIcon, SparklesIcon, StarIcon } from "lucide-react";
 import { SALON, whatsappLink } from "@/config/salon";
 import { visibleTestimonials } from "@/config/testimonials";
 import { WhatsAppIcon } from "@/components/icons";
@@ -42,9 +43,13 @@ export function SectionHeading({
 }
 
 /* ---------------------------------------------------------------- hero */
+const HERO_BLURB =
+  "Get the perfect haircut and transform your style with professional hair styling and grooming services. A fresh look, professional care and confidence with every visit.";
+
 export function Hero({ settings }: { settings: SalonSettings }) {
   return (
-    <section className="relative isolate overflow-hidden bg-[#0a0f0c]">
+    <section>
+    <div className="relative isolate overflow-hidden bg-[#07110d]">
       <div className="absolute inset-0 -z-10">
         <ArtImage
           hero
@@ -54,33 +59,47 @@ export function Hero({ settings }: { settings: SalonSettings }) {
           mobilePosition="55% 20%"
           desktopPosition="75% 30%"
         />
+        {/* the header floats on top of the photo: keep its area dark enough to read */}
+        <div className="absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-[#07110d]/80 to-transparent" aria-hidden />
         {/* readable text on any photo: left scrim on desktop, bottom scrim on phones */}
-        <div className="absolute inset-0 bg-gradient-to-t from-[#0a0f0c] via-[#0a0f0c]/75 via-45% to-transparent md:bg-gradient-to-r md:from-[#0a0f0c]/95 md:via-[#0a0f0c]/60 md:via-45% md:to-transparent" aria-hidden />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#07110d] via-[#07110d]/75 via-45% to-transparent md:bg-gradient-to-r md:from-[#07110d]/95 md:via-[#07110d]/60 md:via-45% md:to-transparent" aria-hidden />
       </div>
 
-      <div className="container-x relative flex min-h-[max(calc(100svh-4rem),43rem)] flex-col justify-end pt-24 pb-8 md:min-h-[640px] md:justify-center md:py-24 lg:min-h-[700px]">
+      <div className="container-x relative flex min-h-[max(100svh,41rem)] flex-col pt-32 pb-24 md:justify-center md:py-28">
         {/* mobile: status pill floats at the top so the barber's face stays clear of the headline */}
-        <div className="absolute top-5 left-4 md:hidden">
+        <div className="absolute top-[4.75rem] left-4 md:hidden">
           <OpenStatusPill hours={settings.hours} holidays={settings.holidays} tone="image" />
         </div>
-        <div className="animate-in fade-in slide-in-from-bottom-3 max-w-xl duration-700">
+        {/* phones: headline at the top, buttons at the bottom, the barber's face stays clear in between */}
+        <div className="animate-in fade-in slide-in-from-bottom-3 flex max-w-xl flex-1 flex-col justify-between duration-700 md:block md:flex-none">
+          <div>
           <div className="hidden md:block">
             <OpenStatusPill hours={settings.hours} holidays={settings.holidays} tone="image" />
           </div>
-          <p className="text-on-image-copper hidden text-xs font-semibold tracking-[0.24em] uppercase md:mt-6 md:block">Men&apos;s salon in {SALON.city} · Laxmi Hair Art Salon</p>
+          <p className="text-on-image-tint hidden text-xs font-semibold tracking-[0.24em] uppercase md:mt-6 md:block">Men&apos;s salon in {SALON.city} · Laxmi Hair Art Salon</p>
           <h1 className="display text-on-image text-[2.4rem] leading-[1.05] sm:text-6xl md:mt-3 lg:text-7xl">
-            <span className="md:block">New Hair,</span> <span className="md:block">New Look,</span> <span className="text-on-image-copper md:block">New Confidence!</span>
+            <span className="reveal-ltr md:block md:w-fit" style={{ "--reveal-delay": "0.15s" } as CSSProperties}>
+              New Hair,
+            </span>{" "}
+            <span className="reveal-ltr md:block md:w-fit" style={{ "--reveal-delay": "0.85s" } as CSSProperties}>
+              New Look,
+            </span>{" "}
+            <span className="reveal-ltr text-on-image-tint md:block md:w-fit" style={{ "--reveal-delay": "1.55s" } as CSSProperties}>
+              New Confidence!
+            </span>
           </h1>
-          <p className="text-on-image-muted mt-4 max-w-lg text-[0.95rem] leading-relaxed sm:text-lg md:mt-5">
-            Get the perfect haircut and transform your style with professional hair styling and grooming services. A fresh look, professional care and confidence with every visit.
+          <p className="text-on-image-muted mt-4 hidden max-w-lg text-[0.95rem] leading-relaxed sm:text-lg md:mt-5 md:block">
+            {HERO_BLURB}
           </p>
-          <div className="mt-6 flex flex-col gap-3 sm:flex-row md:mt-8">
-            <Button asChild variant="copper" size="lg" className="h-14 px-8 text-base">
+          </div>
+          <div>
+          <div className="flex flex-col gap-3 sm:flex-row md:mt-8">
+            <Button asChild variant="glow" size="lg" className="h-14 px-8 text-base">
               <Link href="/book">
                 <CalendarCheckIcon aria-hidden /> Book Your Appointment
               </Link>
             </Button>
-            <Button asChild size="lg" variant="ghost" className="text-on-image h-12 border border-white/25 bg-white/10 px-8 text-base backdrop-blur-sm hover:bg-white/20 hover:text-white sm:h-14">
+            <Button asChild size="lg" variant="ghost" className="glass-dark text-on-image h-12 px-8 text-base hover:bg-white/20 hover:text-white sm:h-14">
               <Link href="/services">
                 Our Services <ArrowRightIcon aria-hidden />
               </Link>
@@ -94,9 +113,45 @@ export function Hero({ settings }: { settings: SalonSettings }) {
               <PhoneIcon className="size-4" aria-hidden /> {SALON.phoneDisplay}
             </a>
           </p>
+          </div>
         </div>
+        <HeroFacts settings={settings} />
       </div>
+    </div>
     </section>
+  );
+}
+
+/** Glass "at a glance" card on large screens: label on the left, value on the right. */
+function HeroFacts({ settings }: { settings: SalonSettings }) {
+  const rows = summarizeHours(settings.hours);
+  return (
+    <aside aria-label="Opening hours at a glance" className="glass-dark text-on-image absolute right-4 bottom-10 hidden w-[21rem] rounded-[1.75rem] p-6 lg:block xl:right-8 xl:w-[23rem]">
+      <div className="flex items-center justify-between">
+        <h2 className="display text-xl">At a glance</h2>
+        <Link href="/contact" aria-label="Contact and directions" className="text-on-image-muted hover:text-on-image">
+          <ArrowUpRightIcon className="size-5" aria-hidden />
+        </Link>
+      </div>
+      <dl className="mt-5 space-y-3 text-[0.95rem]">
+        {rows.map((r) => (
+          <div key={r.label} className="flex items-baseline justify-between gap-4">
+            <dt className="text-on-image-muted">{r.label}</dt>
+            <dd className={r.closed ? "text-on-image-tint font-medium" : ""}>{r.value}</dd>
+          </div>
+        ))}
+        <div className="flex items-baseline justify-between gap-4">
+          <dt className="text-on-image-muted">Payment</dt>
+          <dd>At the salon</dd>
+        </div>
+      </dl>
+      <div className="mt-5 flex items-center justify-between gap-3 border-t border-white/15 pt-4">
+        <span className="text-on-image-muted text-sm">No login needed</span>
+        <Link href="/book" className="bg-glow text-glow-foreground inline-flex h-9 items-center gap-1.5 rounded-full px-4 text-sm font-semibold">
+          Book now <ArrowRightIcon className="size-4" aria-hidden />
+        </Link>
+      </div>
+    </aside>
   );
 }
 
@@ -109,15 +164,15 @@ export function TrustStrip() {
     { icon: ScissorsIcon, title: "Professional barbers", text: "Careful, friendly service" },
   ];
   return (
-    <section aria-label="Highlights" className="bg-surface-2 border-hairline border-b">
-      <ul className="container-x grid grid-cols-2 gap-x-4 gap-y-5 py-6 lg:grid-cols-4">
+    <section aria-label="Highlights" className="py-6 sm:py-8">
+      <ul className="container-x grid grid-cols-2 gap-3 lg:grid-cols-4">
         {items.map(({ icon: Icon, title, text }) => (
-          <li key={title} className="flex items-center gap-3">
-            <span className="bg-primary/10 text-primary dark:text-copper-text flex size-11 shrink-0 items-center justify-center rounded-full">
+          <li key={title} className="card-surface flex items-center gap-3 p-3.5 sm:p-4">
+            <span className="bg-primary/15 text-primary dark:text-tint-text flex size-11 shrink-0 items-center justify-center rounded-full">
               <Icon className="size-5" aria-hidden />
             </span>
             <span className="leading-tight">
-              <span className="block text-sm font-semibold">{title}</span>
+              <span className="block text-sm font-medium">{title}</span>
               <span className="text-muted-foreground block text-[0.8rem]">{text}</span>
             </span>
           </li>
@@ -165,7 +220,7 @@ export function PriceList({ settings }: { settings: SalonSettings }) {
         <div className="grid gap-5 lg:grid-cols-3">
           {groups.map(({ cat, items }) => (
             <div key={cat} className="card-surface p-5 sm:p-6">
-              <h3 className="display text-copper-text mb-4 text-2xl">{CATEGORY_LABEL[cat]}</h3>
+              <h3 className="display text-tint-text mb-4 text-2xl">{CATEGORY_LABEL[cat]}</h3>
               <ul className="divide-hairline divide-y">
                 {items.map((s) => (
                   <li key={s.id}>
@@ -206,8 +261,8 @@ export function About() {
     <section className="section-y">
       <div className="container-x grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
         <div className="relative mx-auto w-full max-w-md lg:max-w-none">
-          <div className="border-copper/50 absolute -top-4 -left-4 hidden size-full rounded-3xl border sm:block" aria-hidden />
-          <div className="shadow-lift relative aspect-[4/5] overflow-hidden rounded-3xl bg-[#0f1512]">
+          <div className="border-tint/50 absolute -top-4 -left-4 hidden size-full rounded-3xl border sm:block" aria-hidden />
+          <div className="shadow-lift relative aspect-[4/5] overflow-hidden rounded-3xl bg-[#0b1511]">
             <Image src="/images/services/beard-shave-mobile.webp" alt="Barber styling a customer's beard" fill sizes="(min-width: 1024px) 520px, 90vw" className="object-cover object-[50%_28%]" />
           </div>
         </div>
@@ -223,7 +278,7 @@ export function About() {
           <ul className="mt-8 grid gap-5 sm:grid-cols-3 lg:grid-cols-1 xl:grid-cols-3">
             {pillars.map(({ icon: Icon, title, text }) => (
               <li key={title}>
-                <Icon className="text-copper size-6" aria-hidden />
+                <Icon className="text-tint size-6" aria-hidden />
                 <h3 className="mt-3 font-sans text-[0.95rem] font-semibold">{title}</h3>
                 <p className="text-muted-foreground mt-1 text-sm">{text}</p>
               </li>
@@ -252,7 +307,7 @@ export function Gallery() {
         <SectionHeading eyebrow="Gallery" title="A look inside the salon" intro="The chair, the tools and the finish - here is what a visit to Laxmi Hair Art Salon looks like." />
         <ul className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3">
           {GALLERY.map((g, i) => (
-            <li key={g.key} className="shadow-soft relative aspect-[4/5] overflow-hidden rounded-2xl bg-[#0f1512] ring-1 ring-black/5 dark:ring-white/10">
+            <li key={g.key} className="shadow-soft relative aspect-[4/5] overflow-hidden rounded-2xl bg-[#0b1511] ring-1 ring-white/20">
               <Image
                 src={`/images/posters/${g.key}-mobile.webp`}
                 alt={g.alt}
@@ -281,7 +336,7 @@ export function Testimonials() {
             {items.map((t, i) => (
               <li key={i} className="card-surface relative flex flex-col p-6">
                 {t.sample && <span className="bg-warning/15 text-warning absolute top-3 right-3 rounded-full px-2 py-0.5 text-[0.65rem] font-semibold uppercase">Sample - dev only</span>}
-                <div className="text-copper flex gap-0.5" aria-label={`${t.rating ?? 5} out of 5 stars`}>
+                <div className="text-tint flex gap-0.5" aria-label={`${t.rating ?? 5} out of 5 stars`}>
                   {Array.from({ length: t.rating ?? 5 }).map((_, n) => (
                     <StarIcon key={n} className="size-4 fill-current" aria-hidden />
                   ))}
@@ -296,7 +351,7 @@ export function Testimonials() {
           </ul>
         ) : (
           <div className="card-surface mx-auto max-w-xl p-8 text-center">
-            <StarIcon className="text-copper mx-auto size-8" aria-hidden />
+            <StarIcon className="text-tint mx-auto size-8" aria-hidden />
             <p className="display mt-4 text-2xl">Been to {SALON.shortName} Hair Art Salon?</p>
             <p className="text-muted-foreground mt-2">Your review helps other people in {SALON.city} find us. We read every one.</p>
             <Button asChild variant="outline" size="lg" className="mt-6">
@@ -326,16 +381,16 @@ export function HoursAndMap({ settings }: { settings: SalonSettings }) {
               {rows.map((r) => (
                 <li key={r.label} className="flex justify-between gap-4 py-3 text-[0.95rem]">
                   <span className="font-medium">{r.label}</span>
-                  <span className={r.closed ? "text-copper-text font-semibold" : "text-muted-foreground"}>{r.value}</span>
+                  <span className={r.closed ? "text-tint-text font-semibold" : "text-muted-foreground"}>{r.value}</span>
                 </li>
               ))}
             </ul>
             <div className="mt-6 space-y-2.5">
               <p className="flex items-start gap-2.5 text-sm">
-                <MapPinIcon className="text-copper mt-0.5 size-4 shrink-0" aria-hidden /> {SALON.address}
+                <MapPinIcon className="text-tint mt-0.5 size-4 shrink-0" aria-hidden /> {SALON.address}
               </p>
               <p className="text-muted-foreground flex items-center gap-2.5 text-sm">
-                <BadgeIndianRupeeIcon className="text-copper size-4 shrink-0" aria-hidden /> {SALON.payment}
+                <BadgeIndianRupeeIcon className="text-tint size-4 shrink-0" aria-hidden /> {SALON.payment}
               </p>
             </div>
             <div className="mt-6 grid grid-cols-2 gap-3 pt-2">
@@ -412,7 +467,7 @@ export function Faq({ settings }: { settings: SalonSettings }) {
             <details key={it.q} className="card-surface group px-5 py-4 open:shadow-lift">
               <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-medium [&::-webkit-details-marker]:hidden">
                 {it.q}
-                <ChevronDownIcon className="text-copper size-5 shrink-0 transition-transform group-open:rotate-180" aria-hidden />
+                <ChevronDownIcon className="text-tint size-5 shrink-0 transition-transform group-open:rotate-180" aria-hidden />
               </summary>
               <p className="text-muted-foreground mt-3 text-[0.95rem] leading-relaxed">{it.a}</p>
             </details>
@@ -428,14 +483,14 @@ export function FinalCta() {
   return (
     <section className="section-y">
       <div className="container-x">
-        <div className="bg-primary text-primary-foreground shadow-lift relative isolate overflow-hidden rounded-3xl px-6 py-12 text-center sm:px-12 sm:py-16">
+        <div className="text-on-image shadow-lift relative isolate overflow-hidden rounded-[2rem] border border-white/15 bg-[radial-gradient(60rem_30rem_at_85%_-20%,rgb(120_150_60/0.35),transparent_60%),linear-gradient(135deg,#0f3d2c,#0a2118_62%,#12392d)] px-6 py-12 text-center sm:px-12 sm:py-16">
           <div className="absolute inset-0 -z-10 opacity-[0.07] dark:opacity-[0.12]" aria-hidden>
             <LogoFull width={520} className="absolute -right-24 -bottom-24 hidden rotate-[8deg] sm:block" />
           </div>
           <h2 className="display text-3xl sm:text-5xl">Ready for a fresh look?</h2>
           <p className="mx-auto mt-4 max-w-lg text-base opacity-90 sm:text-lg">Pick your services, choose a time that suits you and we&apos;ll have a chair ready.</p>
           <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
-            <Button asChild variant="copper" size="lg" className="h-14 px-8 text-base">
+            <Button asChild variant="glow" size="lg" className="h-14 px-8 text-base">
               <Link href="/book">
                 <CalendarCheckIcon aria-hidden /> Book Your Appointment
               </Link>

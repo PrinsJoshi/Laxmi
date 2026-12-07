@@ -11,7 +11,8 @@
     "test": "vitest run",
     "assets": "node scripts/prepare-assets.mjs",
     "admin:hash": "node scripts/hash-password.mjs",
-    "secret": "node scripts/hash-password.mjs --secret"
+    "secret": "node scripts/hash-password.mjs --secret",
+    "contrast": "node scripts/check-contrast.mjs"
   },
   "dependencies": {
     "@hookform/resolvers": "^7.0.12",

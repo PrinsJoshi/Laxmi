@@ -32,7 +32,7 @@ export function BookingSummary({ services, date, time }: SummaryProps) {
           {services.map((s) => (
             <li key={s.id} className="flex items-start justify-between gap-3 py-2.5 first:pt-0">
               <span className="flex items-start gap-2">
-                <ScissorsIcon className="text-copper mt-0.5 size-4 shrink-0" aria-hidden />
+                <ScissorsIcon className="text-tint mt-0.5 size-4 shrink-0" aria-hidden />
                 <span>
                   <span className="block font-medium">{s.name}</span>
                   <span className="text-muted-foreground text-xs">{formatDuration(s.durationMin)}</span>
@@ -48,12 +48,12 @@ export function BookingSummary({ services, date, time }: SummaryProps) {
         <div className="bg-muted/60 space-y-1.5 rounded-xl p-3">
           {date && (
             <p className="flex items-center gap-2">
-              <CalendarDaysIcon className="text-copper size-4" aria-hidden /> {formatDateLong(date)}
+              <CalendarDaysIcon className="text-tint size-4" aria-hidden /> {formatDateLong(date)}
             </p>
           )}
           {time && (
             <p className="flex items-center gap-2">
-              <ClockIcon className="text-copper size-4" aria-hidden /> {formatTime12(time)}
+              <ClockIcon className="text-tint size-4" aria-hidden /> {formatTime12(time)}
               {ends && <span className="text-muted-foreground"> - ends about {formatTime12(ends)}</span>}
             </p>
           )}

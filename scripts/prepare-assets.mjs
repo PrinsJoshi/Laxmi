@@ -129,11 +129,11 @@ async function logos() {
   await sharp(await cropMark(lightPng, markBox)).resize({ width: 520 }).png({ compressionLevel: 9 }).toFile(path.join(dir, "logo-mark-light.png"));
   await sharp(await cropMark(darkPng, markBox)).resize({ width: 520 }).png({ compressionLevel: 9 }).toFile(path.join(dir, "logo-mark-dark.png"));
 
-  // favicon / app icon: lotus mark on a cream rounded square
-  const mark = await sharp(await cropMark(lightPng, markBox)).resize({ width: 380 }).png().toBuffer();
+  // favicon / app icon: lotus mark on a deep emerald rounded square
+  const mark = await sharp(await cropMark(darkPng, markBox)).resize({ width: 380 }).png().toBuffer();
   const mkIcon = async (size, file, radius) => {
     const bg = Buffer.from(
-      `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}"><rect width="${size}" height="${size}" rx="${radius}" fill="#F6F3EC"/></svg>`
+      `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}"><rect width="${size}" height="${size}" rx="${radius}" fill="#0B1C15"/></svg>`
     );
     const m = await sharp(mark).resize({ width: Math.round(size * 0.78) }).toBuffer();
     await sharp(bg).composite([{ input: m, gravity: "center" }]).png().toFile(file);
@@ -147,12 +147,14 @@ async function ogImage() {
   const bg = await sharp(path.join(src, "laxmi-notext-haircut-desktop.webp")).resize(W, H, { fit: "cover" }).toBuffer();
   const overlay = Buffer.from(
     `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}">
-      <defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#0C120F" stop-opacity=".92"/><stop offset=".55" stop-color="#0C120F" stop-opacity=".55"/><stop offset="1" stop-color="#0C120F" stop-opacity="0"/></linearGradient></defs>
+      <defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#07110D" stop-opacity=".94"/><stop offset=".55" stop-color="#07110D" stop-opacity=".6"/><stop offset="1" stop-color="#07110D" stop-opacity="0"/></linearGradient></defs>
       <rect width="${W}" height="${H}" fill="url(#g)"/>
-      <text x="64" y="404" font-family="Georgia, 'Times New Roman', serif" font-size="46" fill="#F1EDE2">New Hair, New Look,</text>
-      <text x="64" y="462" font-family="Georgia, 'Times New Roman', serif" font-size="46" fill="#E0A877">New Confidence!</text>
-      <text x="64" y="515" font-family="Helvetica, Arial, sans-serif" font-size="24" fill="#C9D3CC">Haircut · Beard · Hair Spa · Facial · Colour</text>
-      <text x="64" y="590" font-family="Helvetica, Arial, sans-serif" font-size="24" fill="#F1EDE2">Ajmer, Rajasthan   |   Book online</text>
+      <!-- frosted-glass panel, same look as the website -->
+      <rect x="44" y="352" width="640" height="236" rx="30" fill="#ffffff" fill-opacity=".08" stroke="#ffffff" stroke-opacity=".22" stroke-width="1.5"/>
+      <text x="76" y="418" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="300" font-size="48" fill="#F1F6F2">New Hair, New Look,</text>
+      <text x="76" y="478" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="300" font-size="48" fill="#D2E6A6">New Confidence!</text>
+      <text x="76" y="530" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="300" font-size="24" fill="#CDDAD2">Haircut · Beard · Hair Spa · Facial · Colour</text>
+      <text x="76" y="566" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="300" font-size="24" fill="#F1F6F2">Ajmer, Rajasthan   |   Book online</text>
     </svg>`
   );
   const logo = await sharp(path.join(pub, "brand/logo-full-dark.png")).resize({ height: 270 }).toBuffer();

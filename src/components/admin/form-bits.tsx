@@ -62,7 +62,7 @@ export function useSavable<T>(initial: T, save: (value: T) => Promise<ActionResu
 
 export function SaveBar({ dirty, pending, onSave, label = "Save changes" }: { dirty: boolean; pending: boolean; onSave: () => void; label?: string }) {
   return (
-    <div className={cn("bg-background/95 border-hairline sticky bottom-0 z-20 -mx-4 mt-8 flex items-center justify-between gap-3 border-t px-4 py-3 backdrop-blur-md sm:-mx-6 sm:px-6 lg:-mx-8 lg:px-8")}>
+    <div className={cn("glass-strong sticky bottom-0 z-20 -mx-4 mt-8 flex items-center justify-between gap-3 rounded-none border-x-0 border-b-0 px-4 py-3 sm:-mx-6 sm:px-6 lg:-mx-8 lg:px-8")}>
       <p className="text-muted-foreground text-sm" role="status">
         {dirty ? "You have unsaved changes." : "All changes saved."}
       </p>
